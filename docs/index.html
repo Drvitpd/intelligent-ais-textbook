@@ -1,13 +1,80 @@
 <!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>แอปประจำเล่ม · ระบบสารสนเทศทางบัญชีอัจฉริยะ</title>
-<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
-<style>body{font-family:Sarabun,sans-serif;background:#F2F7FB;color:#1F3864;margin:0;padding:2rem 1rem;line-height:1.7}
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{font-family:Sarabun,sans-serif;background:#F2F7FB;color:#1F3864;margin:0;padding:2rem 1rem;line-height:1.7}
 main{max-width:720px;margin:auto;background:#fff;border-left:6px solid #1F3864;padding:1.5rem 1.75rem;border-radius:8px}
-h1{font-size:1.4rem;margin:.2rem 0}.en{color:#4a5a78}footer{max-width:720px;margin:1.5rem auto 0;font-size:.85rem;color:#4a5a78}</style></head>
-<body><main><p>แอปประจำเล่ม</p>
-<h1>ระบบสารสนเทศทางบัญชีอัจฉริยะ: ทฤษฎี การออกแบบระบบ และการประยุกต์ใช้ปัญญาประดิษฐ์</h1>
-<p class="en">Intelligent Accounting Information Systems: Theory, System Design and AI Applications</p>
-<p>ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา · Dr.VIT &amp; PD</p>
-<p>แอปประจำบทอยู่ระหว่างจัดทำ</p></main>
-<footer>เนื้อหาเป็นการถอดความของคณะผู้เขียน ไม่ใช่ถ้อยคำของมาตรฐาน</footer></body></html>
+.logo{display:block;width:220px;max-width:70%;height:auto;margin:0 0 1rem}
+h1{font-size:1.4rem;margin:.2rem 0}.en{color:#4a5a78}
+footer{max-width:720px;margin:1.5rem auto 0;font-size:.85rem;color:#4a5a78}
+#gate{position:fixed;inset:0;background:#F2F7FB;display:flex;align-items:center;justify-content:center;padding:1rem;z-index:10}
+#gate.hide{display:none}
+.card{background:#fff;max-width:420px;width:100%;padding:1.75rem;border-radius:12px;border-top:6px solid #1F3864;box-shadow:0 6px 24px rgba(31,56,100,.12)}
+.card .logo{width:200px;margin:0 auto 1rem}
+.card h2{font-size:1.15rem;margin:0 0 .25rem;text-align:center}
+.card p{margin:.25rem 0 1rem;text-align:center;color:#4a5a78;font-size:.95rem}
+.row{display:flex;gap:.5rem}
+.row input{flex:1;min-width:0;font:inherit;font-size:1.05rem;padding:.6rem .75rem;border:1.5px solid #b9c6da;border-radius:8px}
+.row input:focus{outline:none;border-color:#1F3864}
+.toggle{font:inherit;padding:.6rem .7rem;border:1.5px solid #b9c6da;background:#fff;border-radius:8px;color:#1F3864;cursor:pointer}
+label.rem{display:flex;gap:.5rem;align-items:center;margin:.8rem 0;font-size:.95rem}
+.go{width:100%;font:inherit;font-weight:600;font-size:1.05rem;padding:.7rem;border:0;border-radius:8px;background:#1F3864;color:#fff;cursor:pointer}
+.err{color:#b3261e;min-height:1.5em;margin:.6rem 0 0;text-align:center;font-size:.95rem}
+</style></head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+ <form class="card" id="gf">
+  <img class="logo" src="assets/logo.png" alt="Dr.VIT &amp; PD">
+  <h2 id="gt">แอปประจำเล่ม ระบบสารสนเทศทางบัญชีอัจฉริยะ</h2>
+  <p>สำหรับผู้ซื้อตำรา โปรดใส่รหัสที่พิมพ์ไว้ในตำรา</p>
+  <div class="row">
+   <input id="code" type="password" autocomplete="off" autocapitalize="characters" placeholder="รหัสเข้าแอป" aria-label="รหัสเข้าแอป">
+   <button type="button" class="toggle" id="tg">แสดง</button>
+  </div>
+  <label class="rem"><input type="checkbox" id="rem"> จำรหัสในเครื่องนี้</label>
+  <button type="submit" class="go">เปิดแอป</button>
+  <div class="err" id="err" aria-live="polite"></div>
+ </form>
+</div>
+
+<main>
+ <img class="logo" src="assets/logo.png" alt="Dr.VIT &amp; PD">
+ <p>แอปประจำเล่ม</p>
+ <h1>ระบบสารสนเทศทางบัญชีอัจฉริยะ: ทฤษฎี การออกแบบระบบ และการประยุกต์ใช้ปัญญาประดิษฐ์</h1>
+ <p class="en">Intelligent Accounting Information Systems: Theory, System Design and AI Applications</p>
+ <p>ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา · Dr.VIT &amp; PD</p>
+ <p>แอปประจำบทอยู่ระหว่างจัดทำ</p>
+</main>
+<footer>เนื้อหาเป็นการถอดความของคณะผู้เขียน ไม่ใช่ถ้อยคำของมาตรฐาน</footer>
+
+<script>
+(function(){
+ var GATE_HASH="90574833073e2cb886fdce9428e4c7099b548ad1bea84f35d4264965f8b35b62";
+ var KEY="iais_gate_ok";
+ var gate=document.getElementById("gate");
+ function get(s){try{return s.getItem(KEY)}catch(e){return null}}
+ function set(s){try{s.setItem(KEY,"1")}catch(e){}}
+ if(get(window.localStorage)==="1"||get(window.sessionStorage)==="1"){gate.classList.add("hide");return}
+ var code=document.getElementById("code"),err=document.getElementById("err");
+ document.getElementById("tg").onclick=function(){
+  var show=code.type==="password";code.type=show?"text":"password";this.textContent=show?"ซ่อน":"แสดง";
+ };
+ async function sha(t){
+  var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));
+  return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");
+ }
+ document.getElementById("gf").onsubmit=async function(e){
+  e.preventDefault();
+  var v=code.value.toUpperCase().replace(/[\s\-]/g,"");
+  var h="";try{h=await sha(v)}catch(x){}
+  if(h===GATE_HASH){
+   set(document.getElementById("rem").checked?window.localStorage:window.sessionStorage);
+   gate.classList.add("hide");
+  }else{err.textContent="รหัสไม่ถูกต้อง โปรดดูรหัสที่พิมพ์ไว้ในตำรา";code.select();}
+ };
+ code.focus();
+})();
+</script>
+</body></html>
