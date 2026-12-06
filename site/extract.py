@@ -40,8 +40,10 @@ def run(ch):
     qtext = md[qsec.end():]
     qtext = re.split(r"^## |\*\*ตอนที่ 2", qtext, maxsplit=1, flags=re.M)[0]
     quiz = []
-    for m in re.finditer(r"\*\*ข้อ (\d+)\*\* \\\[LO ([\d.]+) · ([^\\\]]+)\\\] (.+?)\n\n(ก\..+?)\n", qtext, re.S):
+    for m in re.finditer(r"\*\*ข้อ (\d+)\*\* \\\[LO ([\d.]+) · ([^\\\]]+)\\\] (.+?)\n\n((?:- )?ก\..+?)\n(?=\n|$)", qtext, re.S):
         no, lo, level, q, opts = m.groups()
+        opts = re.sub(r"^- ", "", opts.strip(), flags=re.M).replace("\n", " ")
+        level = level.split()[0]
         om = re.match(r"ก\. (.+?)\s+(?:· )?ข\. (.+?)\s+(?:· )?ค\. (.+?)\s+(?:· )?ง\. (.+)$", opts.strip())
         quiz.append({"no": int(no), "lo": lo, "level": level.strip(), "q": clean(q),
                      "opts": [clean(x) for x in om.groups()]})
