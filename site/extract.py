@@ -1,0 +1,80 @@
+"""Extract quiz, answer key, LO self-check and glossary from chapter markdown into data/chNN.json."""
+import re, json, sys, html
+from pathlib import Path
+
+SRC = Path("/home/claude/a4")
+OUT = Path(__file__).parent / "data"
+TITLES = {}
+
+def clean(s):
+    s = html.unescape(s)
+    s = re.sub(r"\\([\[\]_*|])", r"\1", s)
+    s = re.sub(r"\*\*(.*?)\*\*", r"\1", s)
+    s = re.sub(r"(?<!\w)\*(.*?)\*(?!\w)", r"\1", s)
+    return s.strip()
+
+def section(md, pattern):
+    m = re.search(pattern, md, re.M)
+    if not m:
+        return ""
+    rest = md[m.end():]
+    n = re.search(r"^## ", rest, re.M)
+    return rest[: n.start()] if n else rest
+
+def tables(text):
+    out, cur = [], []
+    for ln in text.split("\n"):
+        if ln.startswith("|"):
+            cur.append([clean(c) for c in ln.strip().strip("|").split(" | ")])
+        elif cur:
+            out.append(cur); cur = []
+    if cur:
+        out.append(cur)
+    return [[r for r in t if not re.match(r"^-+$", r[0].replace(" ", ""))] for t in out]
+
+def run(ch):
+    md = (SRC / f"{ch}.md").read_text()
+    title = clean(md.split("\n", 1)[0].lstrip("# "))
+    # quiz: part 1 only
+    qsec = re.search(r"^## แบบทดสอบ.*$", md, re.M)
+    qtext = md[qsec.end():]
+    qtext = re.split(r"^## |\*\*ตอนที่ 2", qtext, maxsplit=1, flags=re.M)[0]
+    quiz = []
+    for m in re.finditer(r"\*\*ข้อ (\d+)\*\* \\\[LO ([\d.]+) · ([^\\\]]+)\\\] (.+?)\n\n(ก\..+?)\n", qtext, re.S):
+        no, lo, level, q, opts = m.groups()
+        om = re.match(r"ก\. (.+?)\s+(?:· )?ข\. (.+?)\s+(?:· )?ค\. (.+?)\s+(?:· )?ง\. (.+)$", opts.strip())
+        quiz.append({"no": int(no), "lo": lo, "level": level.strip(), "q": clean(q),
+                     "opts": [clean(x) for x in om.groups()]})
+    # answer key in author section
+    auth = re.split(r"^## (?:สำหรับผู้แต่ง|ส่วนของผู้แต่ง)", md, flags=re.M)[1]
+    key = None
+    for t in tables(section("## x\n" + auth, r"^#+ เฉลยปรนัย.*$") or auth):
+        if t and t[0][0].strip() == "ข้อ":
+            key = {int(r[0]): (r[1].strip(), r[2] if len(r) > 2 else "") for r in t[1:] if r[0].strip().isdigit()}
+            break
+    letters = "กขคง"
+    for q in quiz:
+        a, why = key[q["no"]]
+        q["ans"] = letters.index(a[0])
+        q["why"] = why
+    # LO table (first table whose header starts with LO)
+    lo = []
+    for t in tables(md):
+        if t and t[0][0].strip() in ("LO", "รหัส") and len(t[0]) >= 4:
+            for r in t[1:]:
+                lo.append({"lo": r[0] if r[0].startswith("LO") else f"LO {r[0]}", "text": r[1], "level": r[2], "evidence": r[-1]})
+            break
+    # glossary
+    gsec = section(md, r"^## (?:อภิธานศัพท์|คำศัพท์สำคัญ).*$")
+    gl = []
+    for t in tables(gsec):
+        for r in t[1:]:
+            gl.append({"th": r[0], "en": r[1], "def": r[2] if len(r) > 2 else ""})
+    data = {"chapter": int(ch[2:]), "title": title, "quiz": quiz, "selfcheck": lo, "glossary": gl}
+    OUT.mkdir(exist_ok=True)
+    (OUT / f"{ch}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
+    from collections import Counter
+    print(ch, "quiz", len(quiz), Counter(letters[q["ans"]] for q in quiz), "lo", len(lo), "gloss", len(gl))
+
+for ch in sys.argv[1:] or ["ch01", "ch03", "ch04"]:
+    run(ch)

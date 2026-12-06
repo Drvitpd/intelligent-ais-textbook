@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บทที่ 1 ระบบสารสนเทศทางบัญชีในยุคปัญญาประดิษฐ์: องค์ความรู้เดิม ข้อจำกัด และกรอบ IAIE · แอปประจำเล่ม</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{font-family:Sarabun,sans-serif;background:#F2F7FB;color:#1F3864;margin:0;padding:2rem 1rem;line-height:1.7}
+main{max-width:720px;margin:auto;background:#fff;border-left:6px solid #1F3864;padding:1.5rem 1.75rem;border-radius:8px}
+.logo{display:block;width:220px;max-width:70%;height:auto;margin:0 0 1rem}
+h1{font-size:1.4rem;margin:.2rem 0}.en{color:#4a5a78}
+footer{max-width:720px;margin:1.5rem auto 0;font-size:.85rem;color:#4a5a78}
+#gate{position:fixed;inset:0;background:#F2F7FB;display:flex;align-items:center;justify-content:center;padding:1rem;z-index:10}
+#gate.hide{display:none}
+.card{background:#fff;max-width:420px;width:100%;padding:1.75rem;border-radius:12px;border-top:6px solid #1F3864;box-shadow:0 6px 24px rgba(31,56,100,.12)}
+.card .logo{width:200px;margin:0 auto 1rem}
+.card h2{font-size:1.15rem;margin:0 0 .25rem;text-align:center}
+.card p{margin:.25rem 0 1rem;text-align:center;color:#4a5a78;font-size:.95rem}
+.row{display:flex;gap:.5rem}
+.row input{flex:1;min-width:0;font:inherit;font-size:1.05rem;padding:.6rem .75rem;border:1.5px solid #b9c6da;border-radius:8px}
+.row input:focus{outline:none;border-color:#1F3864}
+.toggle{font:inherit;padding:.6rem .7rem;border:1.5px solid #b9c6da;background:#fff;border-radius:8px;color:#1F3864;cursor:pointer}
+label.rem{display:flex;gap:.5rem;align-items:center;margin:.8rem 0;font-size:.95rem}
+.go{width:100%;font:inherit;font-weight:600;font-size:1.05rem;padding:.7rem;border:0;border-radius:8px;background:#1F3864;color:#fff;cursor:pointer}
+.err{color:#b3261e;min-height:1.5em;margin:.6rem 0 0;text-align:center;font-size:.95rem}
+
+nav.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
+nav.tabs button{font:inherit;padding:.45rem .8rem;border:1.5px solid #b9c6da;background:#fff;border-radius:999px;color:#1F3864;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:#1F3864;color:#fff;border-color:#1F3864}
+.pane{display:none}.pane.on{display:block}
+.q{border:1px solid #dbe3ee;border-radius:10px;padding:.9rem 1rem;margin:.8rem 0;background:#fff}
+.tag{display:inline-block;font-size:.8rem;background:#E3E9F1;border-radius:6px;padding:0 .45rem;margin-right:.3rem}
+.opt{display:block;width:100%;text-align:left;font:inherit;margin:.35rem 0;padding:.5rem .7rem;border:1.5px solid #cfd8e6;border-radius:8px;background:#fff;color:#1a2b4a;cursor:pointer}
+.opt.ok{background:#EAF3EC;border-color:#2e7d32}.opt.no{background:#FBEBEB;border-color:#b3261e}
+.why{display:none;background:#F2F7FB;border-left:4px solid #1F3864;padding:.5rem .7rem;margin-top:.5rem;border-radius:4px}
+.score{font-weight:600;margin-top:1rem}
+.sc label{display:flex;gap:.6rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid #e5eaf2}
+.sc input{margin-top:.35rem}.pct{font-weight:600;margin:.6rem 0}
+.g input{width:100%;font:inherit;padding:.55rem .7rem;border:1.5px solid #b9c6da;border-radius:8px;margin:.3rem 0 .7rem}
+.g dl div{padding:.55rem 0;border-bottom:1px solid #e5eaf2}.g dt{font-weight:600}.g dd{margin:0}.g .en{font-size:.92rem}
+a.back{color:#1F3864}
+</style></head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+ <form class="card" id="gf">
+  <img class="logo" src="assets/logo.png" alt="Dr.VIT &amp; PD">
+  <h2 id="gt">แอปประจำเล่ม ระบบสารสนเทศทางบัญชีอัจฉริยะ</h2>
+  <p>สำหรับผู้ซื้อตำรา โปรดใส่รหัสที่พิมพ์ไว้ในตำรา</p>
+  <div class="row">
+   <input id="code" type="password" autocomplete="off" autocapitalize="characters" placeholder="รหัสเข้าแอป" aria-label="รหัสเข้าแอป">
+   <button type="button" class="toggle" id="tg">แสดง</button>
+  </div>
+  <label class="rem"><input type="checkbox" id="rem"> จำรหัสในเครื่องนี้</label>
+  <button type="submit" class="go">เปิดแอป</button>
+  <div class="err" id="err" aria-live="polite"></div>
+ </form>
+</div>
+<main>
+ <p><a class="back" href="index.html">กลับหน้าแรก</a> · แอปประจำเล่ม ระบบสารสนเทศทางบัญชีอัจฉริยะ</p>
+ <h1>บทที่ 1 ระบบสารสนเทศทางบัญชีในยุคปัญญาประดิษฐ์: องค์ความรู้เดิม ข้อจำกัด และกรอบ IAIE</h1>
+ <nav class="tabs" role="tablist">
+  <button data-p="t1" aria-selected="true">แบบทดสอบ</button>
+  <button data-p="t2" aria-selected="false">ประเมินตนเอง</button>
+  <button data-p="t3" aria-selected="false">อภิธานศัพท์</button>
+ </nav>
+ <section class="pane on" id="t1"><p>ทำแบบทดสอบในเล่มให้ครบก่อน แล้วกดตัวเลือกเพื่อดูเฉลยและเหตุผล</p><div id="qz"></div><div class="score" id="sc" aria-live="polite"></div></section>
+ <section class="pane sc" id="t2"><p>ติ๊กผลลัพธ์การเรียนรู้ที่ทำได้แล้ว (บันทึกไว้ในเครื่องนี้)</p><div id="self"></div><div class="pct" id="pct"></div></section>
+ <section class="pane g" id="t3"><input id="gf2" type="search" placeholder="ค้นศัพท์ไทยหรืออังกฤษ" aria-label="ค้นศัพท์"><dl id="gl"></dl></section>
+</main>
+<footer>เนื้อหาเป็นการถอดความของคณะผู้เขียน ไม่ใช่ถ้อยคำของมาตรฐาน</footer>
+<script>
+(function(){
+ var GATE_HASH="90574833073e2cb886fdce9428e4c7099b548ad1bea84f35d4264965f8b35b62";
+ var KEY="iais_gate_ok";
+ var gate=document.getElementById("gate");
+ function get(s){try{return s.getItem(KEY)}catch(e){return null}}
+ function set(s){try{s.setItem(KEY,"1")}catch(e){}}
+ if(get(window.localStorage)==="1"||get(window.sessionStorage)==="1"){gate.classList.add("hide");return}
+ var code=document.getElementById("code"),err=document.getElementById("err");
+ document.getElementById("tg").onclick=function(){
+  var show=code.type==="password";code.type=show?"text":"password";this.textContent=show?"ซ่อน":"แสดง";
+ };
+ async function sha(t){
+  var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));
+  return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");
+ }
+ document.getElementById("gf").onsubmit=async function(e){
+  e.preventDefault();
+  var v=code.value.toUpperCase().replace(/[\s\-]/g,"");
+  var h="";try{h=await sha(v)}catch(x){}
+  if(h===GATE_HASH){
+   set(document.getElementById("rem").checked?window.localStorage:window.sessionStorage);
+   gate.classList.add("hide");
+  }else{err.textContent="รหัสไม่ถูกต้อง โปรดดูรหัสที่พิมพ์ไว้ในตำรา";code.select();}
+ };
+ code.focus();
+})();
+</script>
+<script>
+(function(){
+ var D={"chapter": 1, "title": "บทที่ 1 ระบบสารสนเทศทางบัญชีในยุคปัญญาประดิษฐ์: องค์ความรู้เดิม ข้อจำกัด และกรอบ IAIE", "quiz": [{"no": 1, "lo": "1.1", "level": "เข้าใจ", "q": "ในแบบจำลอง REA ความสัมพันธ์ระหว่างเหตุการณ์ขายกับเหตุการณ์รับชำระเงินคือความสัมพันธ์ชนิดใด", "opts": ["คงคลังและการเคลื่อนไหว", "คู่แลกเปลี่ยน", "การมีส่วนร่วม", "พันธะต่อเนื่อง"], "ans": 1, "why": "การขาย (ให้สินค้า) คู่กับการรับชำระ (ได้เงินสด) คือความสัมพันธ์คู่แลกเปลี่ยน"}, {"no": 2, "lo": "1.1", "level": "เข้าใจ", "q": "องค์ประกอบใน REA ส่วนขยายที่แทนคำมั่นสัญญาว่าเหตุการณ์จะเกิดในอนาคตคืออะไร", "opts": ["ตัวแทนภายนอก", "ทรัพยากร", "พันธะ", "ห่วงโซ่คุณค่า"], "ans": 2, "why": "พันธะแทนคำมั่นสัญญาว่าเหตุการณ์จะเกิดในอนาคต ตาม Geerts และ McCarthy (2002)"}, {"no": 3, "lo": "1.4", "level": "วิเคราะห์", "q": "ข้อมูลใดจัดเป็นผลลัพธ์จาก AI (ชั้นที่ 3)", "opts": ["ใบสั่งซื้อที่ลูกค้าลงนาม", "ใบส่งของที่ลูกค้าเซ็นรับ", "คะแนนความเสี่ยงที่แบบจำลองคำนวณ", "ค่าเผื่อที่ผู้จัดการอนุมัติแล้ว"], "ans": 2, "why": "คะแนนความเสี่ยงเป็นค่าที่แบบจำลองคำนวณ ข้ออื่นเป็นเหตุการณ์ พันธะ หรือประมาณการที่อนุมัติแล้ว"}, {"no": 4, "lo": "1.4", "level": "วิเคราะห์", "q": "จากตัวอย่างที่ 1.2 ถ้าผู้อนุมัติยอมรับค่าที่แบบจำลองเสนอทั้งจำนวน ค่าเผื่อที่ต้องตั้งเพิ่มเท่าใด", "opts": ["700,000 บาท", "900,000 บาท", "2,200,000 บาท", "2,400,000 บาท"], "ans": 1, "why": "2,400,000 ลบยอดยกมา 1,500,000 เท่ากับ 900,000 บาท"}, {"no": 5, "lo": "1.4", "level": "วิเคราะห์", "q": "จากตัวอย่างที่ 1.3 ภาษีซื้อถูกบันทึกสูงเกินไปเท่าใด", "opts": ["7,000 บาท", "100,000 บาท", "107,000 บาท", "2,093,000 บาท"], "ans": 0, "why": "ใบซ้ำมีมูลค่าสินค้า 100,000 บาท ภาษีซื้อ 7,000 บาท"}, {"no": 6, "lo": "1.5", "level": "ประเมินค่า", "q": "ข้อความใดประเมินสถานะของกรอบ IAIE ได้เหมาะสมที่สุด", "opts": ["เป็นทฤษฎีที่ทดสอบในไทยแล้ว", "เป็นชื่อใหม่ของ REA ส่วนขยาย", "เป็นข้อกำหนดของมาตรฐานสอบบัญชี", "เป็นกรอบที่เสนอและยังต้องทดสอบ"], "ans": 3, "why": "หัวข้อ 1.6.1 และ 1.7 ระบุว่า IAIE เป็นกรอบที่เสนอและยังต้องทดสอบ"}, {"no": 7, "lo": "1.2", "level": "เข้าใจ", "q": "เมื่อเทียบกับ AIS แบบเดิมซึ่งใช้รายการเดบิตและเครดิตเป็นหน่วยข้อมูล แบบจำลอง REA ใช้อะไรเป็นหน่วยข้อมูลหลัก", "opts": ["เหตุการณ์ทางเศรษฐกิจที่ผูกกับทรัพยากรและผู้ร่วมกิจกรรม", "ยอดคงเหลือของแต่ละบัญชีในบัญชีแยกประเภททั่วไป", "งบทดลองที่จัดทำเมื่อสิ้นงวดบัญชีแต่ละเดือน", "ค่าประมาณที่แบบจำลอง AI คำนวณจากข้อมูลในอดีต"], "ans": 0, "why": "REA บันทึกเหตุการณ์ทางเศรษฐกิจพร้อมทรัพยากรและผู้ร่วมกิจกรรม ส่วนยอดคงเหลือและงบทดลองเป็นผลที่สรุปจากเหตุการณ์"}, {"no": 8, "lo": "1.3", "level": "เข้าใจ", "q": "ข้อใดไม่ใช่เงื่อนไขการบันทึกผลลัพธ์ AI เข้าบัญชีตามกรอบ IAIE", "opts": ["ความเชื่อมั่นของแบบจำลองสูงกว่าร้อยละ 90", "มีเหตุการณ์หรือพันธะใน REA รองรับ", "ผ่านเกณฑ์การรับรู้รายการตามมาตรฐานที่กิจการใช้", "ผู้มีอำนาจอนุมัติและเก็บข้อมูลแหล่งที่มาไว้"], "ans": 0, "why": "เงื่อนไขทั้งสามคือ มีเหตุการณ์หรือพันธะรองรับ ผ่านเกณฑ์การรับรู้รายการ และมีผู้อนุมัติพร้อมข้อมูลแหล่งที่มา ค่าความเชื่อมั่นไม่ใช่เงื่อนไข"}, {"no": 9, "lo": "1.3", "level": "วิเคราะห์", "q": "ตามการแบ่งงานอัตโนมัติของ Parasuraman และคณะ (2000) การให้ระบบบันทึกรายการเข้าบัญชีแยกประเภทตรงกับงานชนิดใด และกรอบ IAIE กำหนดระดับอัตโนมัติของงานชนิดนั้นไว้อย่างไร", "opts": ["รวบรวมข้อมูล ทำอัตโนมัติได้มาก", "วิเคราะห์ ทำอัตโนมัติได้มากแต่ต้องอธิบายผลได้", "เลือกการตัดสินใจ AI เป็นผู้เลือกแทนบุคคล", "ลงมือ ต้องผ่านจุดอนุมัติ เว้นกฎที่อนุมัติล่วงหน้า"], "ans": 3, "why": "การบันทึกเข้าบัญชีแยกประเภทเป็นงานลงมือ หัวข้อ 1.6.3 กำหนดให้ผ่านจุดอนุมัติ เว้นกฎที่อนุมัติล่วงหน้าและความเสี่ยงต่ำ"}, {"no": 10, "lo": "1.4", "level": "ประยุกต์", "q": "สยามสมาร์ทเทรดเป็น NPAEs ผู้ให้บริการระบบเสนอแบบจำลองผลขาดทุนด้านเครดิตที่คาดว่าจะเกิดขึ้นตาม TFRS 9 กิจการควรใช้ผลลัพธ์นั้นอย่างไร", "opts": ["บันทึกตามค่าที่แบบจำลองเสนอได้ทันที", "นำ TFRS 9 มาใช้เฉพาะเรื่องนี้แทน TFRS for NPAEs", "ใช้เป็นข้อมูลประกอบการประมาณค่าเผื่อหนี้สงสัยจะสูญ", "ไม่ต้องตั้งค่าเผื่อเพราะเป็นผลลัพธ์จาก AI"], "ans": 2, "why": "ECL ตาม TFRS 9 ใช้กับ PAEs ส่วน NPAEs ตั้งค่าเผื่อหนี้สงสัยจะสูญ ผลจากแบบจำลองจึงเป็นข้อมูลประกอบการประมาณ และยังต้องผ่านผู้อนุมัติ"}], "selfcheck": [{"lo": "LO 1.1", "text": "อธิบายพัฒนาการของระบบสารสนเทศทางบัญชีและแนวคิดหลักของแบบจำลอง REA", "level": "เข้าใจ", "evidence": "1.2, 1.3"}, {"lo": "LO 1.2", "text": "เปรียบเทียบระบบสารสนเทศทางบัญชีแบบเดิม แบบจำลอง REA และกรอบ IAIE ด้านหน่วยข้อมูล การรับรู้รายการ และความรับผิดชอบ", "level": "วิเคราะห์", "evidence": "1.2, 1.6"}, {"lo": "LO 1.3", "text": "วิเคราะห์ข้อจำกัดของแบบจำลอง REA เมื่อระบบมีผลลัพธ์จาก AI", "level": "วิเคราะห์", "evidence": "1.4"}, {"lo": "LO 1.4", "text": "จำแนกเหตุการณ์ทางเศรษฐกิจ รายการที่ผ่านเกณฑ์การรับรู้ และผลลัพธ์จาก AI จากสถานการณ์ของกิจการ", "level": "วิเคราะห์", "evidence": "1.5"}, {"lo": "LO 1.5", "text": "ประเมินความสมเหตุสมผลและหลักฐานรองรับของกรอบ IAIE เทียบกับกรอบที่ตีพิมพ์แล้ว", "level": "ประเมินค่า", "evidence": "1.7"}], "glossary": [{"th": "ระบบสารสนเทศทางบัญชี", "en": "Accounting Information System (AIS)", "def": "ระบบที่รวบรวม ประมวลผล และรายงานข้อมูลทางการเงิน"}, {"th": "แบบจำลอง REA", "en": "Resources-Events-Agents Model", "def": "แบบจำลองข้อมูลที่เก็บทรัพยากร เหตุการณ์ และตัวแทน"}, {"th": "พันธะ", "en": "Commitment", "def": "คำมั่นสัญญาว่าเหตุการณ์ทางเศรษฐกิจจะเกิดขึ้นในอนาคต"}, {"th": "ความสัมพันธ์คู่แลกเปลี่ยน", "en": "Duality", "def": "ความสัมพันธ์ระหว่างเหตุการณ์ที่ให้กับเหตุการณ์ที่ได้รับ"}, {"th": "ผลลัพธ์จากปัญญาประดิษฐ์", "en": "AI Output", "def": "ข้อมูลที่แบบจำลองคาดการณ์ จัดประเภท หรือสกัดขึ้น"}, {"th": "ข้อมูลแหล่งที่มา", "en": "Data Provenance", "def": "บันทึกว่าข้อมูลมาจากเอกสาร ตาราง และแบบจำลองใด"}, {"th": "เกณฑ์การรับรู้รายการ", "en": "Recognition Criteria", "def": "เงื่อนไขที่มาตรฐานกำหนดก่อนบันทึกรายการในงบการเงิน"}, {"th": "การให้บุคคลมีส่วนร่วมในวงจรการตัดสินใจ", "en": "Human-in-the-Loop (HITL)", "def": "การออกแบบให้บุคคลตัดสินหรืออนุมัติในขั้นที่มีผลสำคัญ"}, {"th": "กรอบแนวคิดระบบสารสนเทศทางบัญชีอัจฉริยะแบบบูรณาการ", "en": "Intelligent Accounting Information Ecosystem (IAIE)", "def": "กรอบแนวคิดเชิงบูรณาการที่เสนอในตำรานี้"}]}, L="กขคง";
+ document.querySelectorAll("nav.tabs button").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll("nav.tabs button").forEach(function(x){x.setAttribute("aria-selected",x===b)});
+  document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.id===b.dataset.p)});}});
+ var qz=document.getElementById("qz"),done=0,right=0;
+ D.quiz.forEach(function(q){
+  var d=document.createElement("div");d.className="q";
+  d.innerHTML='<div><span class="tag">ข้อ '+q.no+'</span><span class="tag">LO '+q.lo+'</span><span class="tag">'+q.level+'</span></div><p></p>';
+  d.querySelector("p").textContent=q.q;
+  var w=document.createElement("div");w.className="why";
+  q.opts.forEach(function(o,i){var b=document.createElement("button");b.className="opt";b.textContent=L[i]+". "+o;
+   b.onclick=function(){if(d.dataset.a)return;d.dataset.a=1;done++;if(i===q.ans)right++;
+    b.classList.add(i===q.ans?"ok":"no");d.querySelectorAll(".opt")[q.ans].classList.add("ok");
+    w.textContent="เฉลย "+L[q.ans]+" · "+q.why;w.style.display="block";
+    if(done===D.quiz.length)document.getElementById("sc").textContent="ได้ "+right+" จาก "+done+" ข้อ";};
+   d.appendChild(b);});
+  d.appendChild(w);qz.appendChild(d);});
+ var K="iais_sc_"+D.chapter, st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+ var sc=document.getElementById("self");
+ function pct(){var n=D.selfcheck.length,c=0;D.selfcheck.forEach(function(_,i){if(st[i])c++});document.getElementById("pct").textContent="บรรลุแล้ว "+Math.round(100*c/n)+"%";}
+ D.selfcheck.forEach(function(s,i){var l=document.createElement("label");var c=document.createElement("input");c.type="checkbox";c.checked=!!st[i];
+  c.onchange=function(){st[i]=c.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}pct();};
+  var t=document.createElement("span");t.innerHTML="<b></b> <span></span><br><small></small>";
+  t.querySelector("b").textContent=s.lo+" ("+s.level+")";t.querySelector("span").textContent=s.text;t.querySelector("small").textContent="หลักฐาน/หัวข้อ: "+s.evidence;
+  l.appendChild(c);l.appendChild(t);sc.appendChild(l);});pct();
+ var gl=document.getElementById("gl"),f=document.getElementById("gf2");
+ function draw(){var k=f.value.trim().toLowerCase();gl.innerHTML="";D.glossary.forEach(function(g){
+  if(k&&(g.th+" "+g.en+" "+g.def).toLowerCase().indexOf(k)<0)return;
+  var d=document.createElement("div");d.innerHTML="<dt></dt><dd class='en'></dd><dd></dd>";
+  d.querySelector("dt").textContent=g.th;d.querySelectorAll("dd")[0].textContent=g.en;d.querySelectorAll("dd")[1].textContent=g.def;gl.appendChild(d);});}
+ f.oninput=draw;draw();
+})();
+</script>
+</body></html>

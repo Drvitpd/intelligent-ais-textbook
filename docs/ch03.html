@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>บทที่ 3 การวิเคราะห์และออกแบบระบบสารสนเทศทางบัญชี · แอปประจำเล่ม</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{font-family:Sarabun,sans-serif;background:#F2F7FB;color:#1F3864;margin:0;padding:2rem 1rem;line-height:1.7}
+main{max-width:720px;margin:auto;background:#fff;border-left:6px solid #1F3864;padding:1.5rem 1.75rem;border-radius:8px}
+.logo{display:block;width:220px;max-width:70%;height:auto;margin:0 0 1rem}
+h1{font-size:1.4rem;margin:.2rem 0}.en{color:#4a5a78}
+footer{max-width:720px;margin:1.5rem auto 0;font-size:.85rem;color:#4a5a78}
+#gate{position:fixed;inset:0;background:#F2F7FB;display:flex;align-items:center;justify-content:center;padding:1rem;z-index:10}
+#gate.hide{display:none}
+.card{background:#fff;max-width:420px;width:100%;padding:1.75rem;border-radius:12px;border-top:6px solid #1F3864;box-shadow:0 6px 24px rgba(31,56,100,.12)}
+.card .logo{width:200px;margin:0 auto 1rem}
+.card h2{font-size:1.15rem;margin:0 0 .25rem;text-align:center}
+.card p{margin:.25rem 0 1rem;text-align:center;color:#4a5a78;font-size:.95rem}
+.row{display:flex;gap:.5rem}
+.row input{flex:1;min-width:0;font:inherit;font-size:1.05rem;padding:.6rem .75rem;border:1.5px solid #b9c6da;border-radius:8px}
+.row input:focus{outline:none;border-color:#1F3864}
+.toggle{font:inherit;padding:.6rem .7rem;border:1.5px solid #b9c6da;background:#fff;border-radius:8px;color:#1F3864;cursor:pointer}
+label.rem{display:flex;gap:.5rem;align-items:center;margin:.8rem 0;font-size:.95rem}
+.go{width:100%;font:inherit;font-weight:600;font-size:1.05rem;padding:.7rem;border:0;border-radius:8px;background:#1F3864;color:#fff;cursor:pointer}
+.err{color:#b3261e;min-height:1.5em;margin:.6rem 0 0;text-align:center;font-size:.95rem}
+
+nav.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
+nav.tabs button{font:inherit;padding:.45rem .8rem;border:1.5px solid #b9c6da;background:#fff;border-radius:999px;color:#1F3864;cursor:pointer}
+nav.tabs button[aria-selected=true]{background:#1F3864;color:#fff;border-color:#1F3864}
+.pane{display:none}.pane.on{display:block}
+.q{border:1px solid #dbe3ee;border-radius:10px;padding:.9rem 1rem;margin:.8rem 0;background:#fff}
+.tag{display:inline-block;font-size:.8rem;background:#E3E9F1;border-radius:6px;padding:0 .45rem;margin-right:.3rem}
+.opt{display:block;width:100%;text-align:left;font:inherit;margin:.35rem 0;padding:.5rem .7rem;border:1.5px solid #cfd8e6;border-radius:8px;background:#fff;color:#1a2b4a;cursor:pointer}
+.opt.ok{background:#EAF3EC;border-color:#2e7d32}.opt.no{background:#FBEBEB;border-color:#b3261e}
+.why{display:none;background:#F2F7FB;border-left:4px solid #1F3864;padding:.5rem .7rem;margin-top:.5rem;border-radius:4px}
+.score{font-weight:600;margin-top:1rem}
+.sc label{display:flex;gap:.6rem;align-items:flex-start;padding:.6rem 0;border-bottom:1px solid #e5eaf2}
+.sc input{margin-top:.35rem}.pct{font-weight:600;margin:.6rem 0}
+.g input{width:100%;font:inherit;padding:.55rem .7rem;border:1.5px solid #b9c6da;border-radius:8px;margin:.3rem 0 .7rem}
+.g dl div{padding:.55rem 0;border-bottom:1px solid #e5eaf2}.g dt{font-weight:600}.g dd{margin:0}.g .en{font-size:.92rem}
+a.back{color:#1F3864}
+</style></head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
+ <form class="card" id="gf">
+  <img class="logo" src="assets/logo.png" alt="Dr.VIT &amp; PD">
+  <h2 id="gt">แอปประจำเล่ม ระบบสารสนเทศทางบัญชีอัจฉริยะ</h2>
+  <p>สำหรับผู้ซื้อตำรา โปรดใส่รหัสที่พิมพ์ไว้ในตำรา</p>
+  <div class="row">
+   <input id="code" type="password" autocomplete="off" autocapitalize="characters" placeholder="รหัสเข้าแอป" aria-label="รหัสเข้าแอป">
+   <button type="button" class="toggle" id="tg">แสดง</button>
+  </div>
+  <label class="rem"><input type="checkbox" id="rem"> จำรหัสในเครื่องนี้</label>
+  <button type="submit" class="go">เปิดแอป</button>
+  <div class="err" id="err" aria-live="polite"></div>
+ </form>
+</div>
+<main>
+ <p><a class="back" href="index.html">กลับหน้าแรก</a> · แอปประจำเล่ม ระบบสารสนเทศทางบัญชีอัจฉริยะ</p>
+ <h1>บทที่ 3 การวิเคราะห์และออกแบบระบบสารสนเทศทางบัญชี</h1>
+ <nav class="tabs" role="tablist">
+  <button data-p="t1" aria-selected="true">แบบทดสอบ</button>
+  <button data-p="t2" aria-selected="false">ประเมินตนเอง</button>
+  <button data-p="t3" aria-selected="false">อภิธานศัพท์</button>
+ </nav>
+ <section class="pane on" id="t1"><p>ทำแบบทดสอบในเล่มให้ครบก่อน แล้วกดตัวเลือกเพื่อดูเฉลยและเหตุผล</p><div id="qz"></div><div class="score" id="sc" aria-live="polite"></div></section>
+ <section class="pane sc" id="t2"><p>ติ๊กผลลัพธ์การเรียนรู้ที่ทำได้แล้ว (บันทึกไว้ในเครื่องนี้)</p><div id="self"></div><div class="pct" id="pct"></div></section>
+ <section class="pane g" id="t3"><input id="gf2" type="search" placeholder="ค้นศัพท์ไทยหรืออังกฤษ" aria-label="ค้นศัพท์"><dl id="gl"></dl></section>
+</main>
+<footer>เนื้อหาเป็นการถอดความของคณะผู้เขียน ไม่ใช่ถ้อยคำของมาตรฐาน</footer>
+<script>
+(function(){
+ var GATE_HASH="90574833073e2cb886fdce9428e4c7099b548ad1bea84f35d4264965f8b35b62";
+ var KEY="iais_gate_ok";
+ var gate=document.getElementById("gate");
+ function get(s){try{return s.getItem(KEY)}catch(e){return null}}
+ function set(s){try{s.setItem(KEY,"1")}catch(e){}}
+ if(get(window.localStorage)==="1"||get(window.sessionStorage)==="1"){gate.classList.add("hide");return}
+ var code=document.getElementById("code"),err=document.getElementById("err");
+ document.getElementById("tg").onclick=function(){
+  var show=code.type==="password";code.type=show?"text":"password";this.textContent=show?"ซ่อน":"แสดง";
+ };
+ async function sha(t){
+  var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));
+  return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");
+ }
+ document.getElementById("gf").onsubmit=async function(e){
+  e.preventDefault();
+  var v=code.value.toUpperCase().replace(/[\s\-]/g,"");
+  var h="";try{h=await sha(v)}catch(x){}
+  if(h===GATE_HASH){
+   set(document.getElementById("rem").checked?window.localStorage:window.sessionStorage);
+   gate.classList.add("hide");
+  }else{err.textContent="รหัสไม่ถูกต้อง โปรดดูรหัสที่พิมพ์ไว้ในตำรา";code.select();}
+ };
+ code.focus();
+})();
+</script>
+<script>
+(function(){
+ var D={"chapter": 3, "title": "บทที่ 3 การวิเคราะห์และออกแบบระบบสารสนเทศทางบัญชี", "quiz": [{"no": 1, "lo": "3.1", "level": "เข้าใจ", "q": "เครื่องมือใดแสดงว่าใครเป็นผู้ทำงานแต่ละขั้นของกระบวนการ", "opts": ["DFD ระดับ 0 ของระบบทั้งระบบ", "BPMN ที่แบ่งช่องทางงานตามผู้ทำ", "ตาราง ai_output ที่มีช่องผู้อนุมัติ", "พจนานุกรมข้อมูลของฐานข้อมูลบัญชี"], "ans": 1, "why": "ช่องทางงานใน BPMN บอกว่าใครเป็นผู้ทำแต่ละงาน DFD ไม่แสดงสิ่งนี้ (ตารางที่ 3.2)"}, {"no": 2, "lo": "3.1", "level": "วิเคราะห์", "q": "จากภาพที่ 3.1 ข้อมูลใดที่ DFD ไม่ได้บอก", "opts": ["ผลลัพธ์ AI ถูกเก็บไว้ในแหล่งข้อมูล D1", "กระบวนการ 2.0 อ่านข้อมูลจากแหล่งข้อมูล D2", "ผู้ทำกระบวนการ 2.0 เป็นบุคคลหรือเป็นระบบ", "กระบวนการ 3.0 บันทึกข้อมูลลงแหล่งข้อมูล D3"], "ans": 2, "why": "ภาพที่ 3.1 แสดงแหล่งเก็บและทิศทางข้อมูลครบ แต่ไม่บอกว่ากระบวนการ 2.0 ทำโดยบุคคลหรือระบบ"}, {"no": 3, "lo": "3.1", "level": "วิเคราะห์", "q": "จากภาพที่ 3.2 เส้นทาง \"ใช่\" ของจุดแยกแรกมีความเสี่ยงใด", "opts": ["รายการผ่านเข้าบัญชีโดยไม่มีบุคคลเห็น", "ผู้จัดการต้องอนุมัติทุกรายการซ้ำสองรอบ", "เจ้าหน้าที่ต้องตรวจใบกำกับภาษีทุกฉบับ", "ระบบไม่เก็บค่าความเชื่อมั่นของผลลัพธ์"], "ans": 0, "why": "เส้นทาง \"ใช่\" พาไปผ่านรายการตั้งหนี้โดยตรง กฎจึงต้องผ่านการอนุมัติล่วงหน้า (หัวข้อ 3.3)"}, {"no": 4, "lo": "3.3", "level": "ประยุกต์ใช้", "q": "จากตัวอย่างที่ 3.3 มีใบกำกับภาษีที่ต้องส่งให้บุคคลตรวจกี่ฉบับ", "opts": ["3 ฉบับ", "4 ฉบับ", "6 ฉบับ", "5 ฉบับ"], "ans": 3, "why": "PI-2003, 2004, 2005, 2007, 2010 รวม 5 ฉบับ"}, {"no": 5, "lo": "3.3", "level": "วิเคราะห์", "q": "จากตัวอย่างที่ 3.3 ใบกำกับภาษี PI-2007 ถูกส่งให้บุคคลตรวจเพราะเข้ากฎใด", "opts": ["R2 เพียงข้อเดียว", "R1 เพียงข้อเดียว", "R1 และ R3", "R2 และ R3"], "ans": 2, "why": "ค่าความเชื่อมั่น 0.88 ต่ำกว่า 0.90 (R1) และเป็นผู้ขายรายใหม่ (R3) ยอดรวม 160,500 บาท ไม่เกินวงเงิน"}, {"no": 6, "lo": "3.3", "level": "ประเมินค่า", "q": "งานใดควรมีจุดอนุมัติทุกรายการ แม้ผ่านกฎข้ออื่นทั้งหมดแล้ว", "opts": ["โอนเงินชำระหนี้ให้แก่ผู้ขาย", "อ่านใบกำกับภาษีด้วยระบบ AI", "จับคู่ใบกำกับภาษีกับใบสั่งซื้อ", "คำนวณภาษีซื้อจากมูลค่าสินค้า"], "ans": 0, "why": "การโอนเงินเป็นงานลงมือที่ย้อนกลับไม่ได้ เข้าเกณฑ์ข้อ 1 และข้อ 4 ของตารางที่ 3.3"}, {"no": 7, "lo": "3.2", "level": "ประยุกต์ใช้", "q": "จากตัวอย่างที่ 3.4 ผู้ให้บริการรายใดควรถูกตัดออกก่อนพิจารณาคะแนนถ่วงน้ำหนัก", "opts": ["ก เพราะต้นทุนรวม 5 ปีสูงที่สุด", "ค เพราะไม่ผ่านการเชื่อมต่อระบบ", "ข เพราะได้คะแนนอยู่ลำดับกลาง", "ไม่ตัดรายใดออกเพราะคะแนนใกล้กัน"], "ans": 1, "why": "การเชื่อมต่อระบบเป็นเกณฑ์ผ่านหรือไม่ผ่าน ค ไม่ผ่านจึงตัดออกแม้คะแนนสูงสุด"}, {"no": 8, "lo": "3.2", "level": "ประเมินค่า", "q": "จากตัวอย่างที่ 3.4 ถ้าเพิ่มน้ำหนักการควบคุมเป็น 35 และลดน้ำหนักต้นทุนเหลือ 10 ผลเป็นอย่างไร", "opts": ["ค ยังได้คะแนนสูงสุดเท่าเดิม", "ข ได้คะแนนสูงสุดที่ 81 คะแนน", "ก ได้คะแนนสูงสุดที่ 82 คะแนน", "ทั้งสามรายได้คะแนนเท่ากัน"], "ans": 2, "why": "ก = (25×5 + 10×2 + 35×5 + 15×3 + 15×3) ÷ 5 = 82 ข = 81 ค = 78"}, {"no": 9, "lo": "3.4", "level": "เข้าใจ", "q": "ตาม FEDS การทดลองใช้กระบวนการใหม่ 1 เดือนคู่กับวิธีเดิมเป็นการประเมินแบบใด", "opts": ["ระหว่างพัฒนา ในสภาพจำลอง", "สรุปผล ในสภาพจำลอง", "ระหว่างพัฒนา ในการใช้งานจริง", "สรุปผล ในการใช้งานจริง"], "ans": 3, "why": "ทดลองใช้จริงเพื่อตัดสินว่าจะใช้หรือไม่ เป็นการประเมินสรุปผลในการใช้งานจริง (หัวข้อ 3.6.1)"}, {"no": 10, "lo": "3.4", "level": "ประยุกต์ใช้", "q": "ตัวชี้วัดใดเหมาะกับคุณสมบัติ \"การพึ่งพาอย่างเหมาะสม\" ในตารางที่ 3.5", "opts": ["อัตราการแก้ไขของผู้อนุมัติแต่ละคน", "ต้นทุนรวม 5 ปีของระบบที่เลือก", "จำนวนใบกำกับภาษีที่รับต่อเดือน", "คะแนนถ่วงน้ำหนักของผู้ให้บริการ"], "ans": 0, "why": "อัตราการแก้ไขบอกว่าผู้อนุมัติตรวจจริงหรือไม่ ตามตารางที่ 3.5"}], "selfcheck": [{"lo": "LO 3.1", "text": "วิเคราะห์ความต้องการของผู้ใช้และจุดเสี่ยงจากแผนภาพกระแสข้อมูลและแผนภาพกระบวนการ", "level": "วิเคราะห์", "evidence": "ใบงานวิเคราะห์กระบวนการ ปรนัยข้อ 1–3"}, {"lo": "LO 3.2", "text": "ประเมินทางเลือก Cloud ERP ด้วยเกณฑ์หน้าที่งาน ต้นทุน การควบคุม และการคุ้มครองข้อมูลส่วนบุคคล", "level": "ประเมินค่า", "evidence": "ตารางตัดสินใจถ่วงน้ำหนัก (แอป) ปรนัยข้อ 7–8"}, {"lo": "LO 3.3", "text": "ออกแบบกระบวนการทางบัญชีที่กำหนดจุดอนุมัติของบุคคลในขั้นที่ใช้ AI", "level": "สร้างสรรค์", "evidence": "แบบร่างกระบวนการ BPMN อัตนัยข้อ 2"}, {"lo": "LO 3.4", "text": "ประยุกต์ Design Science Research กำหนดเกณฑ์ประเมินระบบต้นแบบ", "level": "ประยุกต์ใช้", "evidence": "ร่างเกณฑ์ประเมิน 1 หน้า ปรนัยข้อ 9–10"}], "glossary": [{"th": "วงจรการพัฒนาระบบ", "en": "Systems Development Life Cycle (SDLC)", "def": "ขั้นของการพัฒนาระบบตั้งแต่การวิเคราะห์ระบบจนถึงการใช้งานและบำรุงรักษา"}, {"th": "แผนภาพกระแสข้อมูล", "en": "Data Flow Diagram (DFD)", "def": "แผนภาพแสดงแหล่งที่มา กระบวนการ และที่เก็บของข้อมูล"}, {"th": "แผนภาพกระบวนการธุรกิจ", "en": "Business Process Model and Notation (BPMN)", "def": "มาตรฐานแผนภาพที่แสดงลำดับงาน ผู้ทำ และจุดแยกเส้นทาง"}, {"th": "ช่องทางงาน", "en": "Lane", "def": "แถบใน BPMN ที่แสดงว่าบุคคลหรือระบบใดเป็นผู้ทำงานในแถบนั้น"}, {"th": "จุดแยกเส้นทาง", "en": "Gateway", "def": "สัญลักษณ์ใน BPMN ที่แยกเส้นทางตามเงื่อนไข"}, {"th": "ระบบวางแผนทรัพยากรองค์กรบนคลาวด์", "en": "Cloud Enterprise Resource Planning (Cloud ERP)", "def": "ระบบงานรวมของกิจการที่ผู้ให้บริการดูแลบนคลาวด์"}, {"th": "การเชื่อมต่อระบบ", "en": "Integration", "def": "การแลกเปลี่ยนข้อมูลระหว่างระบบที่กิจการใช้อยู่กับระบบใหม่"}, {"th": "การวิจัยเชิงออกแบบ", "en": "Design Science Research (DSR)", "def": "การวิจัยที่สร้างและประเมินสิ่งประดิษฐ์เพื่อแก้ปัญหา"}, {"th": "สิ่งประดิษฐ์", "en": "Artifact", "def": "ผลงานที่ออกแบบขึ้น เช่น แบบจำลอง วิธีการ หรือระบบต้นแบบ"}, {"th": "กรอบการประเมินในงานวิจัยเชิงออกแบบ", "en": "Framework for Evaluation in Design Science (FEDS)", "def": "กรอบออกแบบการประเมินสิ่งประดิษฐ์ 4 ขั้น"}, {"th": "การประเมินระหว่างพัฒนา", "en": "Formative evaluation", "def": "การประเมินเพื่อปรับปรุงสิ่งประดิษฐ์"}, {"th": "การประเมินสรุปผล", "en": "Summative evaluation", "def": "การประเมินเพื่อตัดสินว่าสิ่งประดิษฐ์ใช้ได้หรือไม่"}, {"th": "การพึ่งพาระบบอัตโนมัติเกินควร", "en": "Automation bias", "def": "แนวโน้มที่จะยอมรับผลของระบบอัตโนมัติโดยไม่ตรวจ"}, {"th": "ผู้ประสานความรู้", "en": "Knowledge broker", "def": "บุคคลที่เข้าใจทั้งบัญชีและสารสนเทศ ทำหน้าที่ระหว่างผู้บริหารกับผู้ขายระบบ"}]}, L="กขคง";
+ document.querySelectorAll("nav.tabs button").forEach(function(b){b.onclick=function(){
+  document.querySelectorAll("nav.tabs button").forEach(function(x){x.setAttribute("aria-selected",x===b)});
+  document.querySelectorAll(".pane").forEach(function(p){p.classList.toggle("on",p.id===b.dataset.p)});}});
+ var qz=document.getElementById("qz"),done=0,right=0;
+ D.quiz.forEach(function(q){
+  var d=document.createElement("div");d.className="q";
+  d.innerHTML='<div><span class="tag">ข้อ '+q.no+'</span><span class="tag">LO '+q.lo+'</span><span class="tag">'+q.level+'</span></div><p></p>';
+  d.querySelector("p").textContent=q.q;
+  var w=document.createElement("div");w.className="why";
+  q.opts.forEach(function(o,i){var b=document.createElement("button");b.className="opt";b.textContent=L[i]+". "+o;
+   b.onclick=function(){if(d.dataset.a)return;d.dataset.a=1;done++;if(i===q.ans)right++;
+    b.classList.add(i===q.ans?"ok":"no");d.querySelectorAll(".opt")[q.ans].classList.add("ok");
+    w.textContent="เฉลย "+L[q.ans]+" · "+q.why;w.style.display="block";
+    if(done===D.quiz.length)document.getElementById("sc").textContent="ได้ "+right+" จาก "+done+" ข้อ";};
+   d.appendChild(b);});
+  d.appendChild(w);qz.appendChild(d);});
+ var K="iais_sc_"+D.chapter, st={};try{st=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
+ var sc=document.getElementById("self");
+ function pct(){var n=D.selfcheck.length,c=0;D.selfcheck.forEach(function(_,i){if(st[i])c++});document.getElementById("pct").textContent="บรรลุแล้ว "+Math.round(100*c/n)+"%";}
+ D.selfcheck.forEach(function(s,i){var l=document.createElement("label");var c=document.createElement("input");c.type="checkbox";c.checked=!!st[i];
+  c.onchange=function(){st[i]=c.checked;try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}pct();};
+  var t=document.createElement("span");t.innerHTML="<b></b> <span></span><br><small></small>";
+  t.querySelector("b").textContent=s.lo+" ("+s.level+")";t.querySelector("span").textContent=s.text;t.querySelector("small").textContent="หลักฐาน/หัวข้อ: "+s.evidence;
+  l.appendChild(c);l.appendChild(t);sc.appendChild(l);});pct();
+ var gl=document.getElementById("gl"),f=document.getElementById("gf2");
+ function draw(){var k=f.value.trim().toLowerCase();gl.innerHTML="";D.glossary.forEach(function(g){
+  if(k&&(g.th+" "+g.en+" "+g.def).toLowerCase().indexOf(k)<0)return;
+  var d=document.createElement("div");d.innerHTML="<dt></dt><dd class='en'></dd><dd></dd>";
+  d.querySelector("dt").textContent=g.th;d.querySelectorAll("dd")[0].textContent=g.en;d.querySelectorAll("dd")[1].textContent=g.def;gl.appendChild(d);});}
+ f.oninput=draw;draw();
+})();
+</script>
+</body></html>
