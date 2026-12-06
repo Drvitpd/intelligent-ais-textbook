@@ -24,20 +24,7 @@ label.rem{display:flex;gap:.5rem;align-items:center;margin:.8rem 0;font-size:.95
 .err{color:#b3261e;min-height:1.5em;margin:.6rem 0 0;text-align:center;font-size:.95rem}
 </style></head>
 <body>
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gt">
- <form class="card" id="gf">
-  <img class="logo" src="assets/logo.png" alt="Dr.VIT &amp; PD">
-  <h2 id="gt">แอปประจำเล่ม ระบบสารสนเทศทางบัญชีอัจฉริยะ</h2>
-  <p>สำหรับผู้ซื้อตำรา โปรดใส่รหัสที่พิมพ์ไว้ในตำรา</p>
-  <div class="row">
-   <input id="code" type="password" autocomplete="off" autocapitalize="characters" placeholder="รหัสเข้าแอป" aria-label="รหัสเข้าแอป">
-   <button type="button" class="toggle" id="tg">แสดง</button>
-  </div>
-  <label class="rem"><input type="checkbox" id="rem"> จำรหัสในเครื่องนี้</label>
-  <button type="submit" class="go">เปิดแอป</button>
-  <div class="err" id="err" aria-live="polite"></div>
- </form>
-</div>
+
 
 <main>
  <img class="logo" src="assets/logo.png" alt="Dr.VIT &amp; PD">
@@ -46,6 +33,7 @@ label.rem{display:flex;gap:.5rem;align-items:center;margin:.8rem 0;font-size:.95
  <p class="en">Intelligent Accounting Information Systems: Theory, System Design and AI Applications</p>
  <p>ดร.วิทยา อรุณศิริเพ็ชร และ อาจารย์พงษ์ธร ดวงปัญญา · Dr.VIT &amp; PD</p>
  <h2>แอปประจำบท</h2>
+<p>แต่ละบทใช้รหัสเข้าแอปของบทนั้น ดูรหัสได้ที่หน้าเปิดบทในตำรา</p>
 <ul>
  <li><a href="ch01.html">บทที่ 1 ระบบสารสนเทศทางบัญชีในยุคปัญญาประดิษฐ์: องค์ความรู้เดิม ข้อจำกัด และกรอบ IAIE</a></li>
  <li><a href="ch03.html">บทที่ 3 การวิเคราะห์และออกแบบระบบสารสนเทศทางบัญชี</a></li>
@@ -54,32 +42,5 @@ label.rem{display:flex;gap:.5rem;align-items:center;margin:.8rem 0;font-size:.95
 </main>
 <footer>เนื้อหาเป็นการถอดความของคณะผู้เขียน ไม่ใช่ถ้อยคำของมาตรฐาน</footer>
 
-<script>
-(function(){
- var GATE_HASH="90574833073e2cb886fdce9428e4c7099b548ad1bea84f35d4264965f8b35b62";
- var KEY="iais_gate_ok";
- var gate=document.getElementById("gate");
- function get(s){try{return s.getItem(KEY)}catch(e){return null}}
- function set(s){try{s.setItem(KEY,"1")}catch(e){}}
- if(get(window.localStorage)==="1"||get(window.sessionStorage)==="1"){gate.classList.add("hide");return}
- var code=document.getElementById("code"),err=document.getElementById("err");
- document.getElementById("tg").onclick=function(){
-  var show=code.type==="password";code.type=show?"text":"password";this.textContent=show?"ซ่อน":"แสดง";
- };
- async function sha(t){
-  var b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));
-  return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("");
- }
- document.getElementById("gf").onsubmit=async function(e){
-  e.preventDefault();
-  var v=code.value.toUpperCase().replace(/[\s\-]/g,"");
-  var h="";try{h=await sha(v)}catch(x){}
-  if(h===GATE_HASH){
-   set(document.getElementById("rem").checked?window.localStorage:window.sessionStorage);
-   gate.classList.add("hide");
-  }else{err.textContent="รหัสไม่ถูกต้อง โปรดดูรหัสที่พิมพ์ไว้ในตำรา";code.select();}
- };
- code.focus();
-})();
-</script>
+
 </body></html>

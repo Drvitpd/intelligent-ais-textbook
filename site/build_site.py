@@ -1,10 +1,11 @@
-"""Build docs/chNN.html and docs/index.html from data/chNN.json (gate level 1, Sarabun, navy theme)."""
-import json, html, re
+"""Build site/plain/chNN.html (unlocked) and docs/index.html from data/chNN.json.
+Each chapter page is then locked with its own chapter code by site/lock.sh (skill chapter-app-access-code)."""
+import json, html, re, base64, io
 from pathlib import Path
 
 ROOT = Path(__file__).parent
 DOCS = ROOT.parent / "docs"
-INDEX = (DOCS / "index.html").read_text()
+INDEX = (ROOT / "index_template.html").read_text()
 STYLE = re.search(r"<style>(.*?)</style>", INDEX, re.S).group(1)
 GATE = re.search(r'(<div id="gate".*?</form>\n</div>)', INDEX, re.S).group(1)
 SCRIPT = re.search(r"(<script>.*?</script>)", INDEX, re.S).group(1)
@@ -29,6 +30,12 @@ nav.tabs button[aria-selected=true]{background:#1F3864;color:#fff;border-color:#
 a.back{color:#1F3864}
 """
 
+from PIL import Image
+_im = Image.open(DOCS / "assets" / "logo.png"); _im.thumbnail((400, 120))
+_buf = io.BytesIO(); _im.save(_buf, "PNG", optimize=True)
+LOGO = "data:image/png;base64," + base64.b64encode(_buf.getvalue()).decode()
+PLAIN = ROOT / "plain"; PLAIN.mkdir(exist_ok=True)
+
 def page(title, body, script=""):
     return f"""<!DOCTYPE html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -36,10 +43,8 @@ def page(title, body, script=""):
 <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{STYLE}{EXTRA}</style></head>
 <body>
-{GATE}
 {body}
 {FOOT}
-{SCRIPT}
 {script}
 </body></html>
 """
@@ -86,6 +91,7 @@ for p in sorted((ROOT / "data").glob("ch*.json")):
     n = d["chapter"]; fn = f"ch{n:02d}.html"
     chapters.append((n, d["title"], fn))
     body = f"""<main>
+ <img class="logo" src="{LOGO}" alt="Dr.VIT &amp; PD">
  <p><a class="back" href="index.html">กลับหน้าแรก</a> · แอปประจำเล่ม {BOOK}</p>
  <h1>{html.escape(d['title'])}</h1>
  <nav class="tabs" role="tablist">
@@ -97,10 +103,12 @@ for p in sorted((ROOT / "data").glob("ch*.json")):
  <section class="pane sc" id="t2"><p>ติ๊กผลลัพธ์การเรียนรู้ที่ทำได้แล้ว (บันทึกไว้ในเครื่องนี้)</p><div id="self"></div><div class="pct" id="pct"></div></section>
  <section class="pane g" id="t3"><input id="gf2" type="search" placeholder="ค้นศัพท์ไทยหรืออังกฤษ" aria-label="ค้นศัพท์"><dl id="gl"></dl></section>
 </main>"""
-    (DOCS / fn).write_text(page(f"{d['title']} · แอปประจำเล่ม", body, CH_JS.replace("__DATA__", json.dumps(d, ensure_ascii=False))))
+    (PLAIN / fn).write_text(page(f"{d['title']} · แอปประจำเล่ม", body, CH_JS.replace("__DATA__", json.dumps(d, ensure_ascii=False))))
 
 links = "\n".join(f' <li><a href="{fn}">{html.escape(t)}</a></li>' for _, t, fn in chapters)
 idx = re.sub(r"<p>แอปประจำบทอยู่ระหว่างจัดทำ</p>|<h2>แอปประจำบท</h2>\n<ul>.*?</ul>",
              f"<h2>แอปประจำบท</h2>\n<ul>\n{links}\n</ul>", INDEX, flags=re.S)
+idx = idx.replace(GATE, "").replace(SCRIPT, "")
+idx = idx.replace("<h2>แอปประจำบท</h2>", "<h2>แอปประจำบท</h2>\n<p>แต่ละบทใช้รหัสเข้าแอปของบทนั้น ดูรหัสได้ที่หน้าเปิดบทในตำรา</p>", 1) if "ดูรหัสได้ที่หน้าเปิดบท" not in idx else idx
 (DOCS / "index.html").write_text(idx)
 print("built", [c[2] for c in chapters])
