@@ -32,6 +32,31 @@ def tables(text):
         out.append(cur)
     return [[r for r in t if not re.match(r"^-+$", r[0].replace(" ", ""))] for t in out]
 
+
+def cases_of(md, auth):
+    m = re.search(r"^## กรณีศึกษา\s*$", md, re.M)
+    body = re.split(r"^## ", md[m.end():], maxsplit=1, flags=re.M)[0]
+    parts = re.split(r"^(?=### กรณีศึกษา |\*\*กรณีศึกษา )", body, flags=re.M)
+    g = section("## x\n" + auth, r"^### แนวตอบกรณีศึกษา.*$") or ""
+    guide = {k: v.strip() for k, v in re.findall(r"^- \*\*กรณี ([A-Z]):\*\*(.+)$", g, re.M)}
+    out = []
+    for p in parts[1:]:
+        head, _, rest = p.partition("\n")
+        hm = re.match(r"(?:### |\*\*)กรณีศึกษา ([A-Z])\s*(.*)$", head)
+        key, h = hm.group(1), hm.group(2)
+        lo = re.search(r"(?:\\\[|\()(LO [\d.]+ · [^\\\])]+)(?:\\\]|\))", h)
+        title = re.sub(r"\*\*|\\\[.*?\\\]|\(LO .*?\)", "", h).strip()
+        text = rest
+        if head.startswith("**") and "** " in head:  # ch4 style: text on same line
+            title_part, _, inline = head.partition("** ")
+            text = inline + "\n" + rest
+            title = re.sub(r"\*\*|\(LO .*?\)|กรณีศึกษา [A-Z]", "", title_part).strip()
+        text = re.sub(r"\\([\[\]_])", r"\1", text.strip())
+        text = re.sub(r"^\[LO [^\]]+\]\s*", "", text).strip()
+        out.append({"no": key, "title": title, "lo": lo.group(1) if lo else "", "text": text, "guidance": clean(guide.get(key, ""))})
+    assert all(c["guidance"] for c in out), [c["no"] for c in out if not c["guidance"]]
+    return out
+
 def run(ch):
     md = (SRC / f"{ch}.md").read_text()
     title = clean(md.split("\n", 1)[0].lstrip("# "))
@@ -72,7 +97,7 @@ def run(ch):
     for t in tables(gsec):
         for r in t[1:]:
             gl.append({"th": r[0], "en": r[1], "def": r[2] if len(r) > 2 else ""})
-    data = {"chapter": int(ch[2:]), "title": title, "quiz": quiz, "selfcheck": lo, "glossary": gl}
+    data = {"chapter": int(ch[2:]), "title": title, "quiz": quiz, "selfcheck": lo, "glossary": gl, "cases": cases_of(md, auth)}
     OUT.mkdir(exist_ok=True)
     (OUT / f"{ch}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1))
     from collections import Counter

@@ -28,6 +28,12 @@ nav.tabs button[aria-selected=true]{background:#1F3864;color:#fff;border-color:#
 .g input{width:100%;font:inherit;padding:.55rem .7rem;border:1.5px solid #b9c6da;border-radius:8px;margin:.3rem 0 .7rem}
 .g dl div{padding:.55rem 0;border-bottom:1px solid #e5eaf2}.g dt{font-weight:600}.g dd{margin:0}.g .en{font-size:.92rem}
 a.back{color:#1F3864}
+.case{border:1px solid #dbe3ee;border-radius:10px;padding:.9rem 1rem;margin:.8rem 0;background:#fff}
+.case h3{font-size:1.05rem;margin:.3rem 0 .5rem;color:#1F3864}
+.case .txt{white-space:pre-line}
+.case textarea{width:100%;box-sizing:border-box;min-height:7rem;font:inherit;padding:.55rem .7rem;border:1.5px solid #b9c6da;border-radius:8px;margin:.6rem 0}
+.reveal{font:inherit;padding:.45rem .9rem;border:1.5px solid #1F3864;background:#fff;color:#1F3864;border-radius:8px;cursor:pointer}
+.guide{display:none;background:#EAF3EC;border-left:4px solid #2e7d32;padding:.6rem .8rem;margin-top:.6rem;border-radius:4px}
 """
 
 from PIL import Image
@@ -82,6 +88,15 @@ CH_JS = r"""<script>
   var d=document.createElement("div");d.innerHTML="<dt></dt><dd class='en'></dd><dd></dd>";
   d.querySelector("dt").textContent=g.th;d.querySelectorAll("dd")[0].textContent=g.en;d.querySelectorAll("dd")[1].textContent=g.def;gl.appendChild(d);});}
  f.oninput=draw;draw();
+ var cs=document.getElementById("cs"),KC="iais_case_"+D.chapter,ans={};try{ans=JSON.parse(localStorage.getItem(KC)||"{}")}catch(e){}
+ (D.cases||[]).forEach(function(c){var d=document.createElement("div");d.className="case";
+  d.innerHTML='<div><span class="tag">กรณีศึกษา '+c.no+'</span><span class="tag"></span></div><h3></h3><div class="txt"></div><textarea aria-label="คำตอบของฉัน" placeholder="เขียนคำตอบของตนเองก่อนเปิดแนวตอบ (บันทึกไว้ในเครื่องนี้)"></textarea><button class="reveal" type="button">เปิดแนวตอบและเกณฑ์ให้คะแนน</button><div class="guide"></div>';
+  d.querySelectorAll(".tag")[1].textContent=c.lo;if(!c.lo)d.querySelectorAll(".tag")[1].remove();
+  d.querySelector("h3").textContent=c.title||("กรณีศึกษา "+c.no);d.querySelector(".txt").textContent=c.text;
+  var t=d.querySelector("textarea");t.value=ans[c.no]||"";t.oninput=function(){ans[c.no]=t.value;try{localStorage.setItem(KC,JSON.stringify(ans))}catch(e){}};
+  var g=d.querySelector(".guide"),b=d.querySelector(".reveal");g.textContent=c.guidance;
+  b.onclick=function(){var on=g.style.display==="block";g.style.display=on?"none":"block";b.textContent=on?"เปิดแนวตอบและเกณฑ์ให้คะแนน":"ซ่อนแนวตอบ";};
+  cs.appendChild(d);});
 })();
 </script>"""
 
@@ -96,11 +111,13 @@ for p in sorted((ROOT / "data").glob("ch*.json")):
  <h1>{html.escape(d['title'])}</h1>
  <nav class="tabs" role="tablist">
   <button data-p="t1" aria-selected="true">แบบทดสอบ</button>
+  <button data-p="t4" aria-selected="false">กรณีศึกษา</button>
   <button data-p="t2" aria-selected="false">ประเมินตนเอง</button>
   <button data-p="t3" aria-selected="false">อภิธานศัพท์</button>
  </nav>
  <section class="pane on" id="t1"><p>ทำแบบทดสอบในเล่มให้ครบก่อน แล้วกดตัวเลือกเพื่อดูเฉลยและเหตุผล</p><div id="qz"></div><div class="score" id="sc" aria-live="polite"></div></section>
  <section class="pane sc" id="t2"><p>ติ๊กผลลัพธ์การเรียนรู้ที่ทำได้แล้ว (บันทึกไว้ในเครื่องนี้)</p><div id="self"></div><div class="pct" id="pct"></div></section>
+ <section class="pane" id="t4"><p>ทำกรณีศึกษาในเล่มหรือเขียนคำตอบในช่องก่อน แล้วจึงเปิดแนวตอบเพื่อเทียบกับเกณฑ์ให้คะแนน</p><div id="cs"></div></section>
  <section class="pane g" id="t3"><input id="gf2" type="search" placeholder="ค้นศัพท์ไทยหรืออังกฤษ" aria-label="ค้นศัพท์"><dl id="gl"></dl></section>
 </main>"""
     (PLAIN / fn).write_text(page(f"{d['title']} · แอปประจำเล่ม", body, CH_JS.replace("__DATA__", json.dumps(d, ensure_ascii=False))))
