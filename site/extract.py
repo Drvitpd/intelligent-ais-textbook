@@ -38,13 +38,13 @@ def cases_of(md, auth):
     body = re.split(r"^## ", md[m.end():], maxsplit=1, flags=re.M)[0]
     parts = re.split(r"^(?=### กรณีศึกษา |\*\*กรณีศึกษา )", body, flags=re.M)
     g = section("## x\n" + auth, r"^### แนวตอบกรณีศึกษา.*$") or ""
-    guide = {k: v.strip() for k, v in re.findall(r"^- \*\*กรณี ([A-Z]):\*\*(.+)$", g, re.M)}
+    guide = {k: v.strip() for k, v in re.findall(r"^- \*\*(?:กรณี )?([A-Z]):?\*\*:?(.+)$", g, re.M)}
     out = []
     for p in parts[1:]:
         head, _, rest = p.partition("\n")
         hm = re.match(r"(?:### |\*\*)กรณีศึกษา ([A-Z])\s*(.*)$", head)
         key, h = hm.group(1), hm.group(2)
-        lo = re.search(r"(?:\\\[|\()(LO [\d.]+ · [^\\\])]+)(?:\\\]|\))", h)
+        lo = re.search(r"(?:\\\[|\()(LO [\d., ]+ · [^\\\])]+)(?:\\\]|\))", h)
         title = re.sub(r"\*\*|\\\[.*?\\\]|\(LO .*?\)", "", h).strip()
         text = rest
         if head.startswith("**") and "** " in head:  # ch4 style: text on same line
@@ -64,6 +64,7 @@ def run(ch):
     qsec = re.search(r"^## แบบทดสอบ.*$", md, re.M)
     qtext = md[qsec.end():]
     qtext = re.split(r"^## |\*\*ตอนที่ 2", qtext, maxsplit=1, flags=re.M)[0]
+    qtext = re.sub(r"\n\n(?=[ขคง]\. )", "\n", qtext)  # options separated by blank lines (ch6)
     quiz = []
     for m in re.finditer(r"\*\*ข้อ (\d+)\*\* \\\[LO ([\d.]+) · ([^\\\]]+)\\\] (.+?)\n\n((?:- )?ก\..+?)\n(?=\n|$)", qtext, re.S):
         no, lo, level, q, opts = m.groups()
