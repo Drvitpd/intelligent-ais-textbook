@@ -59,7 +59,7 @@ def cases_of(md, auth):
 
 def run(ch):
     md = (SRC / f"{ch}.md").read_text()
-    title = clean(md.split("\n", 1)[0].lstrip("# "))
+    title = clean(md.split("\n", 1)[0].lstrip("# ")).replace(" (ร่าง)", "")
     # quiz: part 1 only
     qsec = re.search(r"^## แบบทดสอบ.*$", md, re.M)
     qtext = md[qsec.end():]
