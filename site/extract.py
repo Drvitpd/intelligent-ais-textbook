@@ -36,13 +36,13 @@ def tables(text):
 def cases_of(md, auth):
     m = re.search(r"^## กรณีศึกษา\s*$", md, re.M)
     body = re.split(r"^## ", md[m.end():], maxsplit=1, flags=re.M)[0]
-    parts = re.split(r"^(?=### กรณีศึกษา |\*\*กรณีศึกษา )", body, flags=re.M)
-    g = section("## x\n" + auth, r"^### แนวตอบกรณีศึกษา.*$") or ""
+    parts = re.split(r"^(?=### กรณีศึกษา |\*\*กรณี(?:ศึกษา)? [A-Z] )", body, flags=re.M)
+    g = section("## x\n" + auth, r"^### แนวตอบกรณีศึกษา.*$") or (re.split(r"\n\*\*(?!แนวตอบ)", auth.split("**แนวตอบกรณีศึกษา**", 1)[1], maxsplit=1)[0] if "**แนวตอบกรณีศึกษา**" in auth else "")
     guide = {k: v.strip() for k, v in re.findall(r"^- \*\*(?:กรณี )?([A-Z]):?\*\*:?(.+)$", g, re.M)}
     out = []
     for p in parts[1:]:
         head, _, rest = p.partition("\n")
-        hm = re.match(r"(?:### |\*\*)กรณีศึกษา ([A-Z])\s*(.*)$", head)
+        hm = re.match(r"(?:### |\*\*)กรณี(?:ศึกษา)? ([A-Z])\s*(.*)$", head)
         key, h = hm.group(1), hm.group(2)
         lo = re.search(r"(?:\\\[|\()(LO [\d., ]+ · [^\\\])]+)(?:\\\]|\))", h)
         title = re.sub(r"\*\*|\\\[.*?\\\]|\(LO .*?\)", "", h).strip()
@@ -50,7 +50,7 @@ def cases_of(md, auth):
         if head.startswith("**") and "** " in head:  # ch4 style: text on same line
             title_part, _, inline = head.partition("** ")
             text = inline + "\n" + rest
-            title = re.sub(r"\*\*|\(LO .*?\)|กรณีศึกษา [A-Z]", "", title_part).strip()
+            title = re.sub(r"\*\*|\(LO .*?\)|กรณี(?:ศึกษา)? [A-Z]", "", title_part).strip()
         text = re.sub(r"\\([\[\]_])", r"\1", text.strip())
         text = re.sub(r"^\[LO [^\]]+\]\s*", "", text).strip()
         out.append({"no": key, "title": title, "lo": lo.group(1) if lo else "", "text": text, "guidance": clean(guide.get(key, ""))})
@@ -77,9 +77,15 @@ def run(ch):
     auth = re.split(r"^## (?:สำหรับผู้แต่ง|ส่วนของผู้แต่ง)", md, flags=re.M)[1]
     key = None
     for t in tables(section("## x\n" + auth, r"^#+ เฉลยปรนัย.*$") or auth):
-        if t and t[0][0].strip() == "ข้อ":
+        if t and t[0][0].strip() == "ข้อ" and len(t) > 1 and len(t[1]) > 1 and t[1][1].strip()[:1] in "กขคง" and t[1][1].strip():
             key = {int(r[0]): (r[1].strip(), r[2] if len(r) > 2 else "") for r in t[1:] if r[0].strip().isdigit()}
             break
+    if key is None:  # inline key (ch8): **เฉลยปรนัย:** 1 ข · 2 ก ... and numbered **เหตุผลย่อ:**
+        km = re.search(r"เฉลยปรนัย:\*\*\s*(.+)", auth)
+        ans = dict((int(n), a) for n, a in re.findall(r"(\d+) ([กขคง])", km.group(1)))
+        wm = re.search(r"เหตุผลย่อ:\*\*\s*\n(.+?)(?=\n\*\*|\n## |$)", auth, re.S)
+        why = dict((int(n), clean(t)) for n, t in re.findall(r"^(\d+)\. (.+)$", wm.group(1) if wm else "", re.M))
+        key = {n: (a, why.get(n, "")) for n, a in ans.items()}
     letters = "กขคง"
     for q in quiz:
         a, why = key[q["no"]]

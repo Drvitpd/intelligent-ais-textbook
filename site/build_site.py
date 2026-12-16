@@ -13,7 +13,7 @@ FOOT = "<footer>เนื้อหาเป็นการถอดความ�
 BOOK = "ระบบสารสนเทศทางบัญชีอัจฉริยะ"
 
 EXTRA = """
-div.tw{overflow-x:auto}table.sup{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}table.sup th,table.sup td{border-bottom:1px solid #d5deea;padding:.45rem;vertical-align:top;text-align:left}table.sup th{background:#E3E9F1}
+div.tw{overflow-x:auto}.guide{white-space:pre-line}div.task{border:1px solid #E3E9F1;border-radius:8px;padding:8px 12px;margin:8px 0}details summary{cursor:pointer;color:#1F3864}pre.code{white-space:pre;max-width:100%;background:#F2F7FB;border:1px solid #E3E9F1;padding:10px;font-size:13px;overflow-x:auto}button.dl{font:inherit;padding:6px 12px;border:1px solid #1F3864;background:#fff;color:#1F3864;border-radius:6px}table.sup{border-collapse:collapse;width:100%;min-width:640px;font-size:.92rem}table.sup th,table.sup td{border-bottom:1px solid #d5deea;padding:.45rem;vertical-align:top;text-align:left}table.sup th{background:#E3E9F1}
 nav.tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0}
 nav.tabs button{font:inherit;padding:.45rem .8rem;border:1.5px solid #b9c6da;background:#fff;border-radius:999px;color:#1F3864;cursor:pointer}
 nav.tabs button[aria-selected=true]{background:#1F3864;color:#fff;border-color:#1F3864}
@@ -108,6 +108,12 @@ for p in sorted((ROOT / "data").glob("ch*.json")):
     chapters.append((n, d["title"], fn))
     sp = ROOT / "supplement" / f"ch{n:02d}.json"
     sup = json.loads(sp.read_text()) if sp.exists() else None
+    if sup:
+        rub = sup.get("rubrics", {})
+        for c in d.get("cases", []):
+            if c["no"] in rub:
+                c["guidance"] += "\n\nเกณฑ์ให้คะแนน\n" + rub[c["no"]]
+        d["cases"] = d.get("cases", []) + sup.get("cases_extra", [])
     sup_btn = '\n  <button data-p="t5" aria-selected="false">เนื้อหาเสริม</button>' if sup else ""
     sup_pane = ""
     if sup:
@@ -116,6 +122,23 @@ for p in sorted((ROOT / "data").glob("ch*.json")):
             th = "".join(f"<th>{html.escape(h)}</th>" for h in tb["head"])
             trs = "".join("<tr>" + "".join(f"<td>{html.escape(c)}</td>" for c in r) + "</tr>" for r in tb["rows"])
             parts.append(f'<h3>{html.escape(tb["title"])}</h3><div class="tw"><table class="sup"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>')
+        for tk in sup.get("tasks", []):
+            parts.append(f'<h3>{html.escape(tk["title"])}</h3>' + "".join(
+                f'<div class="task"><p>{html.escape(q["q"])}</p><details><summary>ดูคำตอบ</summary><p>{html.escape(q["a"])}</p></details></div>' for q in tk["items"]))
+        for rt in sup.get("rubric_tables", []):
+            th = "".join(f"<th>{html.escape(h)}</th>" for h in rt["head"])
+            trs = "".join("<tr>" + "".join(f"<td>{html.escape(c)}</td>" for c in r) + "</tr>" for r in rt["rows"])
+            parts.append(f'<h3>{html.escape(rt["title"])}</h3><div class="tw"><table class="sup"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>')
+        for i, fb in enumerate(sup.get("files", [])):
+            parts.append(f'<h3>{html.escape(fb["title"])}</h3><p>{html.escape(fb.get("note", ""))}</p>'
+                         f'<p><button class="dl" data-f="{i}">ดาวน์โหลด {html.escape(fb["filename"])}</button> <span class="dlm" aria-live="polite"></span></p>'
+                         + (f'<pre class="code">{html.escape(fb["content"])}</pre>' if fb.get("show") else ""))
+        if sup.get("files"):
+            parts.append("<script>(function(){var F=" + json.dumps(sup["files"], ensure_ascii=False).replace("</", "<\\/") +
+                         ";document.querySelectorAll('button.dl').forEach(function(b){b.addEventListener('click',function(){var f=F[+b.dataset.f];"
+                         "var u=URL.createObjectURL(new Blob([f.content],{type:f.mime}));var a=document.createElement('a');a.href=u;a.download=f.filename;"
+                         "document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);"
+                         "b.nextElementSibling.textContent='ถ้าไฟล์ไม่ขึ้น กดอีกครั้ง';});});})();</script>")
         sup_pane = '\n <section class="pane" id="t5">' + "".join(parts) + "</section>"
     body = f"""<main>
  <img class="logo" src="{LOGO}" alt="Dr.VIT &amp; PD">
