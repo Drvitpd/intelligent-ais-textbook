@@ -124,7 +124,7 @@ for p in sorted((ROOT / "data").glob("ch*.json")):
             parts.append(f'<h3>{html.escape(tb["title"])}</h3><div class="tw"><table class="sup"><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>')
         for tk in sup.get("tasks", []):
             parts.append(f'<h3>{html.escape(tk["title"])}</h3>' + "".join(
-                f'<div class="task"><p>{html.escape(q["q"])}</p><details><summary>ดูคำตอบ</summary><p>{html.escape(q["a"])}</p></details></div>' for q in tk["items"]))
+                f'<div class="task"><p>{html.escape(q["q"])}</p><details><summary>ดูคำตอบ</summary>' + (f'<pre class="code">{html.escape(q["a"])}</pre>' if "\n" in q["a"] else f'<p>{html.escape(q["a"])}</p>') + '</details></div>' for q in tk["items"]))
         for rt in sup.get("rubric_tables", []):
             th = "".join(f"<th>{html.escape(h)}</th>" for h in rt["head"])
             trs = "".join("<tr>" + "".join(f"<td>{html.escape(c)}</td>" for c in r) + "</tr>" for r in rt["rows"])
