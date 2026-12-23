@@ -117,7 +117,7 @@ for p in sorted((ROOT / "data").glob("ch*.json")):
     sup_btn = '\n  <button data-p="t5" aria-selected="false">เนื้อหาเสริม</button>' if sup else ""
     sup_pane = ""
     if sup:
-        parts = [f"<p>{html.escape(sup['intro'])}</p>"]
+        parts = [f"<p>{html.escape(sup['intro'])}</p>"] + ([sup["html"]] if sup.get("html") else [])
         for tb in sup["tables"]:
             th = "".join(f"<th>{html.escape(h)}</th>" for h in tb["head"])
             trs = "".join("<tr>" + "".join(f"<td>{html.escape(c)}</td>" for c in r) + "</tr>" for r in tb["rows"])

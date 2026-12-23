@@ -39,6 +39,10 @@ def cases_of(md, auth):
     parts = re.split(r"^(?=### กรณีศึกษา |\*\*กรณี(?:ศึกษา)? [A-Z] )", body, flags=re.M)
     g = section("## x\n" + auth, r"^### แนวตอบกรณีศึกษา.*$") or (re.split(r"\n\*\*(?!แนวตอบ)", auth.split("**แนวตอบกรณีศึกษา**", 1)[1], maxsplit=1)[0] if "**แนวตอบกรณีศึกษา**" in auth else "")
     guide = {k: v.strip() for k, v in re.findall(r"^- \*\*(?:กรณี )?([A-Z]):?\*\*:?(.+)$", g, re.M)}
+    if not guide:  # ch10 style: **แนวตอบกรณี A:** text + rubric table
+        for k, txt, tbl in re.findall(r"^\*\*แนวตอบกรณี ([A-Z]):\*\*\s*(.+?)\n\n((?:\|.*\n?)*)", auth, re.M):
+            rows = [r.strip("| ").split(" | ") for r in tbl.strip().split("\n")[2:] if r.strip()]
+            guide[k] = txt.strip() + ("\n\nเกณฑ์ให้คะแนน\n" + " · ".join(f"{a} = {b}" for a, b in rows) if rows else "")
     out = []
     for p in parts[1:]:
         head, _, rest = p.partition("\n")
